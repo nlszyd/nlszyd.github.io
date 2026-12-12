@@ -4,104 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>回忆墙 · 示例</title>
+<meta name="robots" content="noindex">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:100%;height:100%;overflow:hidden;background:#fff;
     -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-  .wall{position:fixed;inset:0;background:#fff}
+  .wall{position:fixed;inset:0;background:#fff;overflow:hidden}
   .wall::before{content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse at 50% 38%,rgba(255,224,214,.42) 0%,rgba(255,255,255,0) 60%);
+    background:radial-gradient(ellipse at 50% 46%,rgba(255,226,216,.40) 0%,rgba(255,255,255,0) 62%);
     pointer-events:none}
+
   .ph{
     position:absolute;
-    width:clamp(62px,16vw,132px);
-    transform:rotate(var(--rot));
+    transform:translate(-50%,-50%) rotate(var(--rot));
     border-radius:3px;
     background:#fff;
-    box-shadow:0 12px 26px rgba(38,44,58,.13),0 3px 8px rgba(38,44,58,.07);
+    box-shadow:0 12px 26px rgba(38,44,58,.14),0 3px 8px rgba(38,44,58,.07);
     opacity:0;
-    animation:appear .55s ease forwards, float var(--dur) ease-in-out infinite alternate;
+    animation:appear .6s ease forwards, float var(--dur) ease-in-out infinite alternate;
     will-change:transform;
   }
   .ph img{display:block;width:100%;height:auto;border-radius:2px}
+
+  .center{
+    position:absolute;left:50%;top:46.5%;width:46vw;z-index:40;
+    transform:translate(-50%,-50%) rotate(-1.6deg);
+    border-radius:4px;background:#fff;
+    box-shadow:0 22px 46px rgba(28,34,48,.22),0 6px 14px rgba(28,34,48,.10);
+    opacity:0;
+    animation:appear .8s ease .55s forwards, floatCenter 9s ease-in-out 1.4s infinite alternate;
+    will-change:transform;
+  }
+  .center img{display:block;width:100%;height:auto;border-radius:3px}
+
   @keyframes appear{from{opacity:0}to{opacity:1}}
   @keyframes float{
-    from{transform:rotate(var(--rot)) translateY(calc(var(--amp) * -0.5))}
-    to  {transform:rotate(calc(var(--rot) + 1.1deg)) translateY(calc(var(--amp) * 0.5))}
+    from{transform:translate(-50%,-50%) rotate(var(--rot)) translateY(calc(var(--amp) * -0.5))}
+    to  {transform:translate(-50%,-50%) rotate(calc(var(--rot) + 1deg)) translateY(calc(var(--amp) * 0.5))}
   }
-  .hint{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));
-    text-align:center;font:500 12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-    letter-spacing:.14em;color:rgba(24,28,38,.30);pointer-events:none;
-    opacity:0;animation:appear .8s ease 1.2s forwards}
+  @keyframes floatCenter{
+    from{transform:translate(-50%,-50%) rotate(-1.6deg) translateY(-3px)}
+    to  {transform:translate(-50%,-50%) rotate(-0.4deg) translateY(3px)}
+  }
   @media (prefers-reduced-motion:reduce){
-    .ph{animation:appear .4s ease forwards}
+    .ph,.center{animation:appear .4s ease forwards}
   }
 </style>
 </head>
 <body>
   <div class="wall">
-    <figure class="ph" style="left:4.53%;top:1.0%;z-index:7;width:21.0vw;--rot:8.52deg;--dur:6.1s;--amp:5.4px;animation-delay:0.4s,0.4s">
-      <img src="/assets/demo/00.webp" alt="" loading="lazy" decoding="async">
+    <figure class="center">
+      <img src="/assets/photos/center.webp" alt="" decoding="async">
     </figure>
-    <figure class="ph" style="left:27.9%;top:5.71%;z-index:20;width:21.0vw;--rot:-4.34deg;--dur:5.99s;--amp:4.3px;animation-delay:0.57s,0.57s">
-      <img src="/assets/demo/01.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:48.06%;top:12.88%;width:20.0vw;z-index:15;--rot:2.22deg;--dur:7.78s;--amp:3.5px;animation-delay:0.96s,0.96s">
+      <img src="/assets/photos/p01.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:46.49%;top:6.49%;z-index:14;width:17.5vw;--rot:1.89deg;--dur:6.98s;--amp:3.9px;animation-delay:0.14s,0.14s">
-      <img src="/assets/demo/02.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:61.72%;top:13.23%;width:15.5vw;z-index:2;--rot:-10.8deg;--dur:8.23s;--amp:6.6px;animation-delay:0.97s,0.97s">
+      <img src="/assets/photos/p02.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:72.15%;top:1.0%;z-index:5;width:21.0vw;--rot:-4.32deg;--dur:6.4s;--amp:6.2px;animation-delay:0.05s,0.05s">
-      <img src="/assets/demo/03.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:76.41%;top:24.65%;width:18.5vw;z-index:3;--rot:6.57deg;--dur:7.66s;--amp:5.3px;animation-delay:0.14s,0.14s">
+      <img src="/assets/photos/p03.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:2.0%;top:19.75%;z-index:12;width:14.5vw;--rot:5.08deg;--dur:6.63s;--amp:4.3px;animation-delay:0.88s,0.88s">
-      <img src="/assets/demo/04.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:81.16%;top:36.72%;width:15.5vw;z-index:7;--rot:-11.64deg;--dur:7.61s;--amp:5.6px;animation-delay:0.46s,0.46s">
+      <img src="/assets/photos/p04.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:28.21%;top:18.41%;z-index:5;width:16.0vw;--rot:-3.95deg;--dur:7.5s;--amp:3.9px;animation-delay:0.2s,0.2s">
-      <img src="/assets/demo/05.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:88.0%;top:47.07%;width:18.5vw;z-index:9;--rot:6.31deg;--dur:6.47s;--amp:6.7px;animation-delay:0.61s,0.61s">
+      <img src="/assets/photos/p05.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:47.44%;top:16.16%;z-index:15;width:17.5vw;--rot:-2.15deg;--dur:7.24s;--amp:6.9px;animation-delay:0.6s,0.6s">
-      <img src="/assets/demo/06.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:84.7%;top:55.57%;width:20.0vw;z-index:3;--rot:9.21deg;--dur:8.37s;--amp:3.8px;animation-delay:0.47s,0.47s">
+      <img src="/assets/photos/p06.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:65.4%;top:17.91%;z-index:4;width:16.0vw;--rot:12.49deg;--dur:8.36s;--amp:5.0px;animation-delay:0.6s,0.6s">
-      <img src="/assets/demo/07.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:76.68%;top:70.95%;width:15.5vw;z-index:14;--rot:-5.97deg;--dur:8.45s;--amp:4.0px;animation-delay:0.74s,0.74s">
+      <img src="/assets/photos/p07.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:6.61%;top:38.0%;z-index:3;width:21.0vw;--rot:-0.11deg;--dur:8.0s;--amp:6.7px;animation-delay:0.82s,0.82s">
-      <img src="/assets/demo/08.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:62.07%;top:79.85%;width:18.5vw;z-index:9;--rot:2.4deg;--dur:8.21s;--amp:4.5px;animation-delay:0.68s,0.68s">
+      <img src="/assets/photos/p08.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:20.24%;top:41.5%;z-index:18;width:14.5vw;--rot:-2.53deg;--dur:7.8s;--amp:3.9px;animation-delay:0.29s,0.29s">
-      <img src="/assets/demo/09.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:47.73%;top:78.05%;width:20.0vw;z-index:15;--rot:7.99deg;--dur:6.28s;--amp:4.2px;animation-delay:0.25s,0.25s">
+      <img src="/assets/photos/p09.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:45.76%;top:40.37%;z-index:19;width:16.0vw;--rot:-12.22deg;--dur:5.58s;--amp:5.6px;animation-delay:0.14s,0.14s">
-      <img src="/assets/demo/10.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:39.97%;top:76.8%;width:15.5vw;z-index:4;--rot:3.18deg;--dur:7.29s;--amp:6.6px;animation-delay:0.76s,0.76s">
+      <img src="/assets/photos/p10.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:65.41%;top:40.78%;z-index:4;width:17.5vw;--rot:-2.46deg;--dur:7.56s;--amp:5.3px;animation-delay:0.67s,0.67s">
-      <img src="/assets/demo/11.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:29.57%;top:74.08%;width:20.0vw;z-index:4;--rot:3.23deg;--dur:7.64s;--amp:4.7px;animation-delay:0.96s,0.96s">
+      <img src="/assets/photos/p11.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:2.0%;top:52.37%;z-index:10;width:14.5vw;--rot:1.89deg;--dur:8.25s;--amp:6.9px;animation-delay:0.77s,0.77s">
-      <img src="/assets/demo/12.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:14.7%;top:60.56%;width:17.0vw;z-index:4;--rot:-6.51deg;--dur:7.81s;--amp:4.7px;animation-delay:1.01s,1.01s">
+      <img src="/assets/photos/p12.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:21.1%;top:58.14%;z-index:4;width:14.5vw;--rot:-6.78deg;--dur:5.6s;--amp:5.5px;animation-delay:0.89s,0.89s">
-      <img src="/assets/demo/13.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:12.71%;top:44.8%;width:20.0vw;z-index:4;--rot:5.84deg;--dur:7.25s;--amp:6.5px;animation-delay:1.07s,1.07s">
+      <img src="/assets/photos/p13.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:50.08%;top:54.78%;z-index:15;width:17.5vw;--rot:8.58deg;--dur:6.62s;--amp:4.5px;animation-delay:0.9s,0.9s">
-      <img src="/assets/demo/14.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:15.11%;top:31.78%;width:17.0vw;z-index:4;--rot:5.47deg;--dur:8.58s;--amp:6.5px;animation-delay:0.38s,0.38s">
+      <img src="/assets/photos/p14.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:69.93%;top:52.04%;z-index:2;width:19.5vw;--rot:10.71deg;--dur:6.71s;--amp:3.6px;animation-delay:0.87s,0.87s">
-      <img src="/assets/demo/15.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:25.73%;top:24.35%;width:18.5vw;z-index:7;--rot:-0.07deg;--dur:6.94s;--amp:5.0px;animation-delay:0.02s,0.02s">
+      <img src="/assets/photos/p15.webp" alt="" loading="lazy" decoding="async">
     </figure>
-    <figure class="ph" style="left:2.0%;top:68.98%;z-index:12;width:14.5vw;--rot:-1.55deg;--dur:6.98s;--amp:6.8px;animation-delay:0.6s,0.6s">
-      <img src="/assets/demo/16.webp" alt="" loading="lazy" decoding="async">
-    </figure>
-    <figure class="ph" style="left:27.19%;top:73.92%;z-index:7;width:16.0vw;--rot:-5.3deg;--dur:7.28s;--amp:5.8px;animation-delay:0.39s,0.39s">
-      <img src="/assets/demo/17.webp" alt="" loading="lazy" decoding="async">
-    </figure>
-    <figure class="ph" style="left:47.76%;top:72.96%;z-index:20;width:17.5vw;--rot:-12.77deg;--dur:7.93s;--amp:4.0px;animation-delay:0.32s,0.32s">
-      <img src="/assets/demo/18.webp" alt="" loading="lazy" decoding="async">
-    </figure>
-    <figure class="ph" style="left:68.48%;top:72.84%;z-index:15;width:16.0vw;--rot:7.58deg;--dur:7.0s;--amp:6.6px;animation-delay:0.31s,0.31s">
-      <img src="/assets/demo/19.webp" alt="" loading="lazy" decoding="async">
+    <figure class="ph" style="left:36.69%;top:16.63%;width:17.0vw;z-index:12;--rot:-5.3deg;--dur:7.75s;--amp:6.1px;animation-delay:0.73s,0.73s">
+      <img src="/assets/photos/p16.webp" alt="" loading="lazy" decoding="async">
     </figure>
   </div>
-  <div class="hint">示例照片 · 你的照片会替换这里</div>
 </body>
 </html>
