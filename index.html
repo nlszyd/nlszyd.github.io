@@ -23,14 +23,13 @@
       radial-gradient(ellipse at 50% 100%, rgba(120,80,30,.18) 0%, rgba(10,14,23,0) 55%),
       #0a0e17;
   }
-  /* 动图：撑满容器、保持比例、绝不裁切 */
   #tree{
     display:block;
     width:100%;height:100%;
     object-fit:contain;
     opacity:0;
     transition:opacity .6s ease;
-    pointer-events:none;      /* 纯播放，不响应任何交互 */
+    pointer-events:none;
   }
   #tree.ready{opacity:1}
   #tip{
@@ -40,13 +39,14 @@
     letter-spacing:.12em;opacity:0;transition:opacity .8s ease .4s;
   }
   #tip.ready{opacity:1}
+  @media (prefers-reduced-motion: reduce){#tree{transition:none}}
 </style>
 </head>
 <body>
   <div id="stage">
     <picture>
-      <source srcset="tree.webp" type="image/webp">
-      <img id="tree" src="tree.gif" alt="Christmas tree" decoding="async">
+      <source srcset="/assets/1.webp" type="image/webp">
+      <img id="tree" src="/assets/1.gif" alt="Christmas tree" decoding="async">
     </picture>
   </div>
   <div id="tip">MERRY CHRISTMAS</div>
@@ -57,11 +57,10 @@
     function show() { img.classList.add('ready'); tip.classList.add('ready'); }
     if (img.complete && img.naturalWidth > 0) show();
     else { img.addEventListener('load', show, { once: true }); }
-    // 加载失败时给个可见的兜底，而不是纯黑屏
     img.addEventListener('error', function () {
       var stage = document.getElementById('stage');
       stage.innerHTML = '<div style="color:#8ea3c0;font:14px/1.8 -apple-system,sans-serif;text-align:center">' +
-        '动图加载失败<br><span style="font-size:12px;opacity:.6">请检查 tree.webp / tree.gif 是否存在</span></div>';
+        '动图加载失败<br><span style="font-size:12px;opacity:.6">请检查 assets/1.webp</span></div>';
     }, { once: true });
   })();
 </script>
