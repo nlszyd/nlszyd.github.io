@@ -239,7 +239,12 @@
   var cx=r.left+r.width/2, cy=r.top+r.height/2;
   function ev(t,x,y){return new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,pointerType:'touch'});}
   function wait(ms){return new Promise(function(res){setTimeout(res,ms);});}
-  var out={rect:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]};
+  var cv=q('.canvas').getBoundingClientRect();
+  var out={
+    win:[window.innerWidth,window.innerHeight],
+    canvas:[Math.round(cv.left),Math.round(cv.top),Math.round(cv.width),Math.round(cv.height)],
+    hotspot:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]
+  };
 
   hot.dispatchEvent(ev('pointerdown',cx,cy));
   hot.dispatchEvent(ev('pointerup',cx+90,cy+50));
