@@ -180,6 +180,7 @@
         document.body.classList.add("locked");
         second.classList.add("show");
         try { vid.play(); } catch (e) {}
+        setTimeout(function () { try { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }, 120);
       } else {
         closeGate();
       }
@@ -223,6 +224,7 @@
       vid.pause();
       try { vid.currentTime = 0; } catch (e) {}
     } else {
+      if (vid.paused) { try { vid.play(); } catch (e) {} }
       vid.muted = !vid.muted;
     }
   });
