@@ -55,18 +55,20 @@
        background:transparent;border-radius:50%;-webkit-tap-highlight-color:transparent;}
   /* --- 鍙ｄ护妗嗭細鍑虹幇鍦ㄥ悓涓€浣嶇疆 --- */
   .gate{position:absolute;z-index:80;left:49%;top:37.4%;transform:translate(-50%,-50%) scale(.96);
-        width:56%;padding:2.6cqw 2.6cqw;background:#fff;border-radius:3.2cqw;
+        width:56%;padding:2.2cqw 3cqw;background:#fff;border-radius:3.2cqw;
         border:.25cqw solid rgba(28,32,44,.10);
         box-shadow:0 2cqw 5cqw rgba(28,32,44,.16);
+        display:flex;align-items:center;gap:2.4cqw;
         opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;}
   .gate.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
-  .gate form{display:flex;align-items:center;gap:1.6cqw;margin:0;}
-  .gate input{flex:1;min-width:0;border:0;outline:none;background:#fff;color:#1b2130;
-              font:600 4.4cqw/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
-              letter-spacing:.34cqw;text-align:center;padding:1.4cqw 0;}
-  .gate button{flex:0 0 auto;width:7cqw;height:7cqw;min-width:26px;min-height:26px;border:0;
-               border-radius:50%;background:rgba(28,32,44,.06);color:#1b2130;
-               font:600 3.6cqw/1 -apple-system,sans-serif;padding:0;}
+  .gate input{flex:1;min-width:0;border:0;border-bottom:.3cqw solid rgba(28,32,44,.16);
+              border-radius:0;outline:none;background:#fff;color:#1b2130;caret-color:#c6202a;
+              font:600 5cqw/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+              letter-spacing:.55cqw;text-align:center;padding:1.6cqw 0 .8cqw;}
+  .gate button{flex:0 0 auto;width:8cqw;height:8cqw;min-width:28px;min-height:28px;border:0;
+               border-radius:50%;background:rgba(28,32,44,.07);color:#1b2130;
+               font:600 4cqw/1 -apple-system,"Segoe UI",sans-serif;padding:0;
+               display:grid;place-items:center;}
   .gate button:active{background:rgba(28,32,44,.14);}
   /* --- 绗簩鐢婚潰 --- */
   .second{position:fixed;inset:0;z-index:200;background:#fff;display:none;}
