@@ -50,6 +50,31 @@
   @keyframes float{from{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translateY(0);}
                     to{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) translateY(calc(var(--amp,3px) * -1));}}
   @media (prefers-reduced-motion:reduce){.ph{opacity:1;animation:none;transform:translate(-50%,-50%) rotate(var(--rot,0deg));}}
+  /* --- 隐藏入口：照片墙左侧空地，只有"单击"才触发 --- */
+  .hot{position:absolute;left:31.5%;top:30.5%;width:35%;height:14%;z-index:60;
+       background:transparent;border-radius:50%;-webkit-tap-highlight-color:transparent;}
+  /* --- 口令框：出现在同一位置 --- */
+  .gate{position:absolute;z-index:80;left:49%;top:37.4%;transform:translate(-50%,-50%) scale(.96);
+        width:56%;padding:2.2cqw 3cqw;background:#fff;border-radius:3.2cqw;
+        border:.25cqw solid rgba(28,32,44,.10);
+        box-shadow:0 2cqw 5cqw rgba(28,32,44,.16);
+        display:flex;align-items:center;gap:2.4cqw;
+        opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;}
+  .gate.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+  .gate input{flex:1;min-width:0;border:0;border-bottom:.3cqw solid rgba(28,32,44,.16);
+              border-radius:0;outline:none;background:#fff;color:#1b2130;caret-color:#c6202a;
+              font:600 5cqw/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+              letter-spacing:.55cqw;text-align:center;padding:1.6cqw 0 .8cqw;}
+  .gate button{flex:0 0 auto;width:8cqw;height:8cqw;min-width:28px;min-height:28px;border:0;
+               border-radius:50%;background:rgba(28,32,44,.07);color:#1b2130;
+               font:600 4cqw/1 -apple-system,"Segoe UI",sans-serif;padding:0;
+               display:grid;place-items:center;}
+  .gate button:active{background:rgba(28,32,44,.14);}
+  /* --- 第二画面 --- */
+  .second{position:fixed;inset:0;z-index:200;background:#fff;display:none;}
+  .second.show{display:block;}
+  .second video{display:block;width:100%;height:100%;object-fit:cover;background:#fff;}
+  body.locked .canvas{visibility:hidden;}
 </style>
 </head>
 <body>
@@ -106,7 +131,103 @@
     <figure class="ph" style="left:30.28%;top:12.529%;width:16.704%;--rot:-2.12deg;--dur:7.35s;--amp:2.53px;animation-delay:0.02s,0.02s;background-image:url('data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoWABYAPxGAt1WsJ6UjKAgBgCIJYwC/OA3rpYkMBZR3AnpwyQKOdBEQAP7D/DFuYQE1h5pcJEoRPYZDhEHA2SdBy7OzK3nKdvDcUkxth+zE6s61Q9sE3n+q9eiHHFhm9AvagGX4sIQVthqJ7mm6yYA7xNXrzSFklRMow+iyv8sbiRBv3BN77+ntgAAAAA==')">
       <img src="/assets/photos/p14.webp" alt="" loading="eager" fetchpriority="auto" decoding="async">
     </figure>
+      <div id="hot" class="hot" aria-hidden="true"></div>
+      <form id="gate" class="gate" autocomplete="off">
+        <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="15"
+               autocomplete="off" autocorrect="off" spellcheck="false" aria-label="pin">
+        <button type="submit" aria-label="ok">&#8594;</button>
+      </form>
     </div>
   </div>
+  <div id="second" class="second">
+    <video id="vid" playsinline webkit-playsinline loop muted autoplay preload="auto"
+           poster="/assets/video/second-poster.webp" src="/assets/video/second.mp4"></video>
+  </div>
+<script>
+(function () {
+  var PIN_HASH = "9b23d163425a69bb41ac9e90bcdd639ebbf9fd835af5ba9db34b6625b3564bdf";
+  var hot = document.getElementById("hot");
+  var gate = document.getElementById("gate");
+  var pin = document.getElementById("pin");
+  var second = document.getElementById("second");
+  var vid = document.getElementById("vid");
+  var down = null;
+
+  function openGate() {
+    gate.classList.add("open");
+    pin.value = "";
+    setTimeout(function () { try { pin.focus(); } catch (e) {} }, 30);
+  }
+  function closeGate() {
+    gate.classList.remove("open");
+    pin.blur();
+  }
+
+  function sha256hex(str) {
+    var buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", buf).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) {
+        return ("00" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function submitPin() {
+    var v = (pin.value || "").replace(/\D/g, "");
+    return sha256hex(v).then(function (h) {
+      if (h === PIN_HASH) {
+        gate.classList.remove("open");
+        document.body.classList.add("locked");
+        second.classList.add("show");
+        try { vid.play(); } catch (e) {}
+      } else {
+        closeGate();
+      }
+    });
+  }
+
+  // 只有"落下和抬起都没怎么移动"的单击才算点中；滑动/拖动一律忽略
+  hot.addEventListener("pointerdown", function (e) {
+    down = { x: e.clientX, y: e.clientY, t: Date.now() };
+  });
+  hot.addEventListener("pointerup", function (e) {
+    if (!down) return;
+    var dx = Math.abs(e.clientX - down.x), dy = Math.abs(e.clientY - down.y);
+    var moved = Math.max(dx, dy);
+    var dt = Date.now() - down.t;
+    down = null;
+    if (moved <= 10 && dt < 700) { openGate(); }
+  });
+  hot.addEventListener("pointercancel", function () { down = null; });
+  hot.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  gate.addEventListener("submit", function (e) { e.preventDefault(); submitPin(); });
+  pin.addEventListener("input", function () {
+    pin.value = pin.value.replace(/\D/g, "").slice(0, 15);
+    if (pin.value.length === 15) { submitPin(); }
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!gate.classList.contains("open")) return;
+    if (!gate.contains(e.target) && !hot.contains(e.target)) closeGate();
+  });
+
+  // 第二画面：点一下切换声音；长按 1 秒回到照片墙
+  var hold = null;
+  second.addEventListener("pointerdown", function () { hold = Date.now(); });
+  second.addEventListener("pointerup", function () {
+    var dt = Date.now() - (hold || 0);
+    hold = null;
+    if (dt > 900) {
+      document.body.classList.remove("locked");
+      second.classList.remove("show");
+      vid.pause();
+      try { vid.currentTime = 0; } catch (e) {}
+    } else {
+      vid.muted = !vid.muted;
+    }
+  });
+  second.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+})();
+</script>
 </body>
 </html>
