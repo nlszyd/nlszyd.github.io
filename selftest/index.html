@@ -276,9 +276,10 @@
 
   var pre=document.createElement('pre');
   pre.id='SELFTEST';
-  pre.textContent='SELFTEST:'+JSON.stringify(out);
+  pre.style.cssText='position:fixed;inset:0 auto auto 0;margin:0;padding:8px;z-index:99999;'+
+    'background:#fff;color:#000;font:11px/1.4 monospace;white-space:pre-wrap;word-break:break-all;width:100%;box-sizing:border-box;';
+  pre.textContent='SELFTEST '+JSON.stringify(out,null,1);
   document.body.appendChild(pre);
-  document.title='SELFTEST-DONE';
 })();
 </script>
 
